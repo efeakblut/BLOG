@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Efe Akbulut | Blog</title>
+  <style>
+    :root { --bg: #fff; --bg-s: #f8f8f8; --txt: #111; --txt-s: #555; --acc: #2563eb; --brd: #ddd; --rad: 4px; }
+    [data-theme="dark"] { --bg: #121212; --bg-s: #1e1e1e; --txt: #e5e5e5; --txt-s: #a0a0a0; --brd: #333; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: var(--bg); color: var(--txt); line-height: 1.5; }
+    nav { border-bottom: 1px solid var(--brd); padding: 1rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--bg); z-index: 10; }
+    .nav-link { background: none; border: none; cursor: pointer; color: var(--txt-s); font-weight: 600; padding: 0.5rem; }
+    .page { display: none; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+    .page.active { display: block; }
+    .card { border: 1px solid var(--brd); padding: 1rem; margin-bottom: 1rem; cursor: pointer; border-radius: var(--rad); }
+    .card img { width: 100%; height: 150px; object-fit: cover; margin-bottom: 0.5rem; border-radius: var(--rad); }
+    .btn { padding: 0.5rem 1rem; cursor: pointer; border: 1px solid var(--brd); background: var(--bg-s); color: var(--txt); font-weight: 600; border-radius: var(--rad); }
+    .btn-p { background: var(--acc); color: #fff; border: none; }
+    input, textarea { width: 100%; padding: 0.6rem; margin: 0.4rem 0; border: 1px solid var(--brd); background: var(--bg); color: var(--txt); outline: none; border-radius: var(--rad); }
+    .adm-layout { display: flex; gap: 1rem; } .adm-nav { display: flex; flex-direction: column; gap: 0.4rem; width: 150px; }
+    .adm-sec { display: none; } .adm-sec.active { display: block; }
+    #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 0.5rem 1rem; display: none; z-index: 100; border-radius: var(--rad); }
+    .avt { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; border: 2px solid var(--acc); }
+  </style>
+</head>
+<body>
+  <div id="toast"></div>
+  <nav><b onclick="sp('home')" style="cursor:pointer">Efe Akbulut - BLOG</b><div><button class="nav-link" onclick="sp('home')">Anasayfa</button><button class="nav-link" onclick="sp('about')">Hakkımda</button><button class="nav-link" onclick="sp('admin')">Yönetim</button><button class="btn" onclick="tt()">Tema</button></div></nav>
+  <div class="page active" id="p-home"><div style="text-align:center; padding: 2rem 0;"><h1 id="h-n"></h1><p id="h-t" style="color:var(--txt-s)"></p></div><div id="grid"></div></div>
+  <div class="page" id="p-detail"><button class="btn" onclick="sp('home')">← Geri</button><div id="d-img"></div><h1 id="d-t" style="margin-top:1rem"></h1><p id="d-m" style="color:var(--txt-s); font-size:0.8rem"></p><div id="d-b" style="margin:1.5rem 0"></div><hr><div id="c-list" style="margin:1rem 0"></div><input id="c-u" placeholder="Adınız"><textarea id="c-m" placeholder="Yorumunuz..."></textarea><button class="btn-p btn" onclick="pc()">Gönder</button></div>
+  <div class="page" id="p-about"><div style="padding:2rem; border:1px solid var(--brd); text-align:center" id="a-c"></div></div>
+  <div class="page" id="p-login"><div style="max-width:300px; margin:auto; padding:2rem; border:1px solid var(--brd)"><h2>Giriş</h2><input id="l-u" placeholder="admin"><input type="password" id="l-p" placeholder="admin123"><button class="btn-p btn" style="width:100%" onclick="login()">Giriş</button></div></div>
+  <div class="page" id="p-admin"><div class="adm-layout"><div class="adm-nav"><button class="btn" onclick="at('list')">Yazılar</button><button class="btn" onclick="at('new')">Yeni</button><button class="btn" onclick="at('about')">Profil</button><button class="btn" onclick="logout()" style="margin-top:1rem">Çıkış</button></div><div style="flex:1"><div class="adm-sec active" id="as-list"><div id="a-l"></div></div><div class="adm-sec" id="as-new"><input type="hidden" id="e-id"><input id="p-t" placeholder="Başlık"><input id="p-c" placeholder="Kategori"><input type="file" onchange="pimg(this, 'p')"><div id="p-pre"></div><textarea id="p-b" placeholder="İçerik..."></textarea><button class="btn-p btn" onclick="sv()">Kaydet</button></div><div class="adm-sec" id="as-about"><input type="file" onchange="pimg(this, 'a')"><div id="a-pre"></div><input id="ai-n" placeholder="İsim"><input id="ai-t" placeholder="Tanıtım"><textarea id="ai-b" placeholder="Hakkımda..."></textarea><button class="btn-p btn" onclick="sab()">Kaydet</button></div></div></div></div>
+  <script>
+    let uI='', aI='', s={posts:[{id:1,t:'test',c:'Eğitim',b:'adaweawwdw',v:15,com:[],img:''}],about:{n:'Efe Akbulut',t:'BEUN Bilgisayar Mühendisliği',b:'Zonguldak Bülent Ecevit Üniversitesinde Bilgisayar Mühendisliği Okuyorum 1. sınıfım. Siber Güvenlik alanında ustalaşmak ve kendimi geliştirmek şuanda birinci amacım. Her geçen gün bunun için çabalayıp kendime bir şeyler katmaya çalışıyorum. Bu BLOG sayfasını da yaptığım çalışmaları ve araştırmaları paylaşabilmek amacıyla açtım.',s:[{p:'GitHub',u:'https://github.com/efeakblut'},{p:'LinkedIn',u:'https://www.linkedin.com/in/efe-akbulut/'},{p:'X',u:'https://x.com/_efeakblut'}],img:''},log:false,th:'light',act:null};
+    const sd=()=>localStorage.setItem('blog_v43', JSON.stringify(s)), msg=(m)=>{ let x=document.getElementById('toast'); x.innerText=m; x.style.display='block'; setTimeout(()=>x.style.display='none',2000); };
+    const sp=(n)=>{ if(n==='admin'&&!s.log)n='login'; document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('p-'+n).classList.add('active'); if(n==='home')rh(); if(n==='admin')ra(); if(n=='about')rab(); window.scrollTo(0,0); };
+    const tt=()=>{ s.th=s.th==='light'?'dark':'light'; document.documentElement.setAttribute('data-theme',s.th); sd(); };
+    function rh(){ document.getElementById('h-n').innerText=s.about.n; document.getElementById('h-t').innerText=s.about.t; document.getElementById('grid').innerHTML=s.posts.map(p=>`<div class="card" onclick="op(${p.id})">${p.img?`<img src="${p.img}">`:''}<b>${p.c}</b><h3>${p.t}</h3><small>${p.v} okuma</small></div>`).join(''); }
+    function op(id){ let p=s.posts.find(x=>x.id===id); s.act=id; p.v++; sd(); document.getElementById('d-img').innerHTML=p.img?`<img src="${p.img}" style="width:100%; height:250px; object-fit:cover; border-radius:4px">`:''; document.getElementById('d-t').innerText=p.t; document.getElementById('d-m').innerText=`${p.c} | ${p.v} okuma`; document.getElementById('d-b').innerText=p.b; rcm(p); sp('detail'); }
+    const rcm=(p)=>document.getElementById('c-list').innerHTML=p.com.map(c=>`<p><b>${c.n}</b>: ${c.m}</p>`).join('');
+    function pc(){ let n=document.getElementById('c-u').value, m=document.getElementById('c-m').value; if(!n||!m)return; s.posts.find(x=>x.id===s.act).com.push({n,m}); sd(); rcm(s.posts.find(x=>x.id===s.act)); document.getElementById('c-u').value=''; document.getElementById('c-m').value=''; }
+    function login(){ if(document.getElementById('l-u').value==='admin'&&document.getElementById('l-p').value==='admin123'){ s.log=true; sd(); sp('admin'); } else msg('Hata'); }
+    const logout=()=>{ s.log=false; sd(); sp('home'); }, ra=()=>{ document.getElementById('a-l').innerHTML=s.posts.map(p=>`<div style="display:flex; justify-content:space-between; padding:0.5rem; border-bottom:1px solid var(--brd)"><span>${p.t}</span><div><button class="btn" onclick="ed(${p.id})" style="padding:2px 8px; font-size:10px">Düzenle</button><button onclick="del(${p.id})" style="color:red; background:none; border:none; cursor:pointer; margin-left:10px">Sil</button></div></div>`).join(''); };
+    const del=(id)=>{ if(confirm('Sil?')){ s.posts=s.posts.filter(x=>x.id!==id); sd(); ra(); } }, at=(t,r=true)=>{ document.querySelectorAll('.adm-sec').forEach(s=>s.classList.remove('active')); document.getElementById('as-'+t).classList.add('active'); if(t==='new'&&r)rst(); };
+    function pimg(i,t){ const r=new FileReader(); r.onload=e=>{ if(t==='p'){ uI=e.target.result; document.getElementById('p-pre').innerHTML=`<img src="${uI}" style="height:40px">`; } else { aI=e.target.result; document.getElementById('a-pre').innerHTML=`<img src="${aI}" style="height:40px">`; } }; if(i.files[0]) r.readAsDataURL(i.files[0]); }
+    function sv(){
+      let t=document.getElementById('p-t').value, c=document.getElementById('p-c').value, b=document.getElementById('p-b').value, id=document.getElementById('e-id').value;
+      if (!t || !b) return;
+      if (id) { let p=s.posts.find(x=>x.id==id); Object.assign(p, {t,c,b,img: uI||p.img}); }
+      else s.posts.unshift({id:Date.now(),t,c,b,v:0,com:[],img:uI});
+      sd(); sp('admin'); at('list');
+    }
+    const ed=(id)=>{ let p=s.posts.find(x=>x.id===id); document.getElementById('e-id').value=p.id; document.getElementById('p-t').value=p.t; document.getElementById('p-c').value=p.c; document.getElementById('p-b').value=p.b; uI=p.img; at('new',false); };
+    const rst=()=>{ document.getElementById('e-id').value=''; document.getElementById('p-t').value=''; document.getElementById('p-c').value=''; document.getElementById('p-b').value=''; uI=''; document.getElementById('p-pre').innerHTML=''; };
+    function rab(){ document.getElementById('a-c').innerHTML=`${s.about.img?`<img src="${s.about.img}" class="avt">`:''}<h1>${s.about.n}</h1><p style="margin:1rem 0">${s.about.b}</p><div>${s.about.s.map(l=>`<a href="${l.u}" target="_blank" style="margin:0 10px; color:var(--acc)">${l.p}</a>`).join('')}</div>`; }
+    function sab(){ s.about.n=document.getElementById('ai-n').value; s.about.t=document.getElementById('ai-t').value; s.about.b=document.getElementById('ai-b').value; if(aI)s.about.img=aI; sd(); msg('Kayıt Başarılı'); }
+    const d=localStorage.getItem('blog_v43'); if(d)s=JSON.parse(d); document.documentElement.setAttribute('data-theme',s.th); rh();
+  </script>
+</body>
+</html>

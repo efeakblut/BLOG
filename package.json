@@ -1,0 +1,10 @@
+{
+  "name": "efeak-blog",
+  "version": "1.0.0",
+  "description": "Efe Akbulut Kişisel Blog Sistemi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}
